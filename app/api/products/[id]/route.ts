@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSlug } from '@/lib/slugify';
+import { requireAdminAuth } from '@/lib/adminAuth';
 
 function formatUpdateError(error: any, defaultMsg: string): string {
   const msg = String(error?.message || '');
@@ -41,6 +42,9 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const { id } = await params;
     const body = await request.json();
     const {
@@ -121,6 +125,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const { id } = await params;
     await prisma.product.delete({ where: { id } });
     return NextResponse.json({ success: true });

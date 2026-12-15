@@ -111,7 +111,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-5 border-t border-slate-800 space-y-3">
           <div className="flex items-center gap-2 px-3 py-2 bg-slate-950/60 rounded-xl border border-slate-800 text-xs">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span className="text-slate-300 font-medium">SQLite DB Active</span>
+            <span className="text-slate-300 font-medium">Store Admin Active</span>
           </div>
 
           <button

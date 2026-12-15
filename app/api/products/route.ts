@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSlug } from '@/lib/slugify';
 import { fallbackCatalogProducts } from '@/lib/catalogBackup';
+import { requireAdminAuth } from '@/lib/adminAuth';
 
 function formatSaveError(error: any, defaultMsg: string): string {
   const msg = String(error?.message || '');
@@ -48,6 +49,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const body = await request.json();
     const {
       title,

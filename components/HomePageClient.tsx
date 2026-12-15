@@ -32,7 +32,6 @@ export default function HomePageClient({
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const storeFacebookUrl = 'https://facebook.com/BabuElectronicsCenter';
-  const ownerFacebookUrl = 'https://facebook.com/musaddaqfaridtahir';
   const whatsappUrl =
     'https://wa.me/923001122782?text=Hi%20Babu%20Electronics%20Pakpattan%2C%20I%20want%20to%20inquire%20about%20cash%20and%20installment%20plans.';
 
@@ -373,16 +372,21 @@ export default function HomePageClient({
             </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-slate-500 font-medium text-[11px]">
-            <span>© 2026 Babu Electronics Pakpattan. All Rights Reserved.</span>
-            <a
-              href={ownerFacebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-600 hover:text-blue-600 font-bold transition-colors"
-            >
-              Owner Profile: Musaddaq Farid Tahir
-            </a>
+          <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-center text-slate-500 font-medium text-[11px]">
+            <span>© 2026 Babu Electronics | All Rights Reserved.</span>
+            <div className="inline-flex items-center gap-2 text-slate-500">
+              <span>Developed By</span>
+              <a
+                href="https://musaddaq.tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Visit musaddaq.tech"
+                className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 hover:bg-blue-600 text-white font-black text-[10px] tracking-wider transition-all shadow-xs"
+              >
+                <span>MUSADDAQ</span>
+                <span className="text-blue-400 group-hover:text-blue-100 font-semibold">• musaddaq.tech</span>
+              </a>
+            </div>
           </div>
 
         </div>

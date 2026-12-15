@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSlug } from '@/lib/slugify';
 import { fallbackCatalogCategories } from '@/lib/catalogBackup';
+import { requireAdminAuth } from '@/lib/adminAuth';
 
 export async function GET() {
   try {
@@ -27,6 +28,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const body = await request.json();
     const { name, slug, image } = body;
 

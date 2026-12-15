@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSlug } from '@/lib/slugify';
+import { requireAdminAuth } from '@/lib/adminAuth';
 
 export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const { id } = await params;
     const body = await request.json();
     const { name, slug, image } = body;
@@ -42,6 +46,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const { id } = await params;
     await prisma.category.delete({ where: { id } });
     return NextResponse.json({ success: true });

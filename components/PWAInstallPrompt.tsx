@@ -115,11 +115,11 @@ export default function PWAInstallPrompt() {
         <div className="bg-slate-50 p-2.5 rounded-2xl border border-slate-100 space-y-1.5 text-xs text-slate-700">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="text-[11px] font-bold">Fast Mobile Access & Installment Calculator</span>
+            <span className="text-[11px] font-bold">Fast Mobile Catalog &amp; Live Installment Calculator</span>
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="text-[11px] font-bold">Admin Panel Se Naye Products Add Karein</span>
+            <span className="text-[11px] font-bold">Easy 6–16 Month Plans &amp; Instant WhatsApp Order</span>
           </div>
         </div>
 

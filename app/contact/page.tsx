@@ -25,8 +25,6 @@ export default function ContactPage() {
   const [subject, setSubject] = useState('General Inquiry');
   const [message, setMessage] = useState('');
 
-  const ownerFacebookUrl = 'https://facebook.com/musaddaqfaridtahir';
-
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !phone || !message) return;
@@ -231,16 +229,21 @@ export default function ContactPage() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-slate-200 pt-6 pb-28 sm:pb-8 px-4 text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto text-center font-medium">
-          <span>© 2026 Babu Electronics Pakpattan. </span>
-          <a
-            href={ownerFacebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-blue-600 font-bold text-slate-700 transition-colors"
-          >
-            All Rights Reserved.
-          </a>
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center font-medium text-[11px]">
+          <span>© 2026 Babu Electronics | All Rights Reserved.</span>
+          <div className="inline-flex items-center gap-2 text-slate-500">
+            <span>Developed By</span>
+            <a
+              href="https://musaddaq.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Visit musaddaq.tech"
+              className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 hover:bg-blue-600 text-white font-black text-[10px] tracking-wider transition-all shadow-xs"
+            >
+              <span>MUSADDAQ</span>
+              <span className="text-blue-400 group-hover:text-blue-100 font-semibold">• musaddaq.tech</span>
+            </a>
+          </div>
         </div>
       </footer>
 

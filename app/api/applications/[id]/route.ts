@@ -1,11 +1,15 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAdminAuth } from '@/lib/adminAuth';
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const { id } = await params;
     const body = await request.json();
     const { status } = body;
@@ -31,6 +35,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authError = await requireAdminAuth();
+    if (authError) return authError;
+
     const { id } = await params;
     await prisma.installmentApplication.delete({ where: { id } });
     return NextResponse.json({ success: true });

@@ -110,8 +110,28 @@ function InstallmentModalInner({
     }
 
     try {
-      // 1. Save application record in SQLite Database
-      const res = await fetch('/api/applications', {
+      // 1. Format exact WhatsApp message for 03001122782 first so order never fails
+      const waText =
+        `*New Installment Application - Babu Electronics*\n` +
+        `-----------------------------------\n` +
+        `*Product:* ${product.title}\n` +
+        `*Preferred Color:* ${selectedColor}\n` +
+        `*Advance Downpayment:* Rs. ${downpaymentAmount.toLocaleString()} (${downpaymentPct}%)\n` +
+        `*Tenure:* ${tenure} Months\n` +
+        `*Monthly Installment:* Rs. ${monthlyInstallment.toLocaleString()}/mo\n` +
+        `-----------------------------------\n` +
+        `*Customer Name:* ${customerName}\n` +
+        `*CNIC:* ${cnic}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Address:* ${address}\n` +
+        `*Guarantor:* ${guarantorName || 'N/A'} (${guarantorPhone || 'N/A'})\n` +
+        `-----------------------------------\n` +
+        `Please confirm my application details.`;
+
+      const waUrl = `https://wa.me/923001122782?text=${encodeURIComponent(waText)}`;
+
+      // 2. Save application record in Database (non-blocking if serverless DB is read-only)
+      await fetch('/api/applications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -125,38 +145,14 @@ function InstallmentModalInner({
           guarantorName,
           guarantorPhone,
         }),
-      });
+      }).catch(() => {});
 
-      if (res.ok) {
-        // 2. Format exact WhatsApp message for 03001122782
-        const waText =
-          `*New Installment Application - Babu Electronics*\n` +
-          `-----------------------------------\n` +
-          `*Product:* ${product.title}\n` +
-          `*Preferred Color:* ${selectedColor}\n` +
-          `*Advance Downpayment:* Rs. ${downpaymentAmount.toLocaleString()} (${downpaymentPct}%)\n` +
-          `*Tenure:* ${tenure} Months\n` +
-          `*Monthly Installment:* Rs. ${monthlyInstallment.toLocaleString()}/mo\n` +
-          `-----------------------------------\n` +
-          `*Customer Name:* ${customerName}\n` +
-          `*CNIC:* ${cnic}\n` +
-          `*Phone:* ${phone}\n` +
-          `*Address:* ${address}\n` +
-          `*Guarantor:* ${guarantorName || 'N/A'} (${guarantorPhone || 'N/A'})\n` +
-          `-----------------------------------\n` +
-          `Please confirm my application details.`;
+      setWhatsappRedirectUrl(waUrl);
+      setSuccess(true);
 
-        const waUrl = `https://wa.me/923001122782?text=${encodeURIComponent(waText)}`;
-        setWhatsappRedirectUrl(waUrl);
-        setSuccess(true);
-
-        // Instant WhatsApp open
-        if (typeof window !== 'undefined') {
-          window.open(waUrl, '_blank');
-        }
-      } else {
-        const data = await res.json();
-        setError(data.error || 'Failed to submit application.');
+      // Instant WhatsApp open
+      if (typeof window !== 'undefined') {
+        window.open(waUrl, '_blank');
       }
     } catch (err) {
       setError('Network error. Please try again.');
